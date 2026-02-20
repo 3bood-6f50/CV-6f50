@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio - CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon-cyan: #00f5ff;
+  --neon-purple: #bf00ff;
+  --neon-gold: #ffd700;
+  --dark: #020612;
+  --dark2: #0a0f1e;
+  --dark3: #0f1628;
+  --glass: rgba(0,245,255,0.05);
+  --glass-border: rgba(0,245,255,0.15);
+}
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–dark);
+color: #fff;
+font-family: ‘Cairo’, sans-serif;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+position: fixed;
+width: 12px; height: 12px;
+background: var(–neon-cyan);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9999;
+transition: transform 0.1s;
+box-shadow: 0 0 15px var(–neon-cyan), 0 0 40px var(–neon-cyan);
+}
+.cursor-ring {
+position: fixed;
+width: 40px; height: 40px;
+border: 2px solid rgba(0,245,255,0.5);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9998;
+transition: all 0.15s ease;
+}
+
+/* Stars Background */
+#stars-canvas {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+/* Grid lines */
+.grid-bg {
+position: fixed;
+inset: 0;
+z-index: 0;
+background-image:
+linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+background-size: 60px 60px;
+pointer-events: none;
+}
+
+/* Glowing orbs */
+.orb {
+position: fixed;
+border-radius: 50%;
+filter: blur(80px);
+pointer-events: none;
+z-index: 0;
+animation: orbFloat 8s ease-in-out infinite;
+}
+.orb1 { width: 400px; height: 400px; background: rgba(191,0,255,0.12); top: -100px; right: -100px; animation-delay: 0s; }
+.orb2 { width: 300px; height: 300px; background: rgba(0,245,255,0.1); bottom: 100px; left: -50px; animation-delay: 3s; }
+.orb3 { width: 200px; height: 200px; background: rgba(255,215,0,0.08); top: 50%; left: 50%; animation-delay: 6s; }
+
+@keyframes orbFloat {
+0%, 100% { transform: translateY(0) scale(1); }
+50% { transform: translateY(-30px) scale(1.1); }
+}
+
+/* Navbar */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+padding: 20px 40px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+backdrop-filter: blur(20px);
+background: rgba(2,6,18,0.8);
+border-bottom: 1px solid var(–glass-border);
+}
+
+.nav-logo {
+font-family: ‘Orbitron’, monospace;
+font-size: 1.4rem;
+font-weight: 900;
+background: linear-gradient(135deg, var(–neon-cyan), var(–neon-purple));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+letter-spacing: 3px;
+}
+
+.nav-links {
+display: flex;
+gap: 30px;
+list-style: none;
+}
+
+.nav-links a {
+color: rgba(255,255,255,0.7);
+text-decoration: none;
+font-size: 0.9rem;
+letter-spacing: 1px;
+transition: all 0.3s;
+position: relative;
+}
+
+.nav-links a::after {
+content: ‘’;
+position: absolute;
+bottom: -5px; left: 0;
+width: 0; height: 2px;
+background: var(–neon-cyan);
+transition: width 0.3s;
+box-shadow: 0 0 10px var(–neon-cyan);
+}
+
+.nav-links a:hover { color: var(–neon-cyan); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Sections */
+section {
+position: relative;
+z-index: 1;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 100px 40px;
+}
+
+/* HERO */
+#hero {
+flex-direction: column;
+text-align: center;
+overflow: hidden;
+}
+
+.hero-badge {
+display: inline-block;
+padding: 8px 20px;
+border: 1px solid var(–neon-cyan);
+border-radius: 30px;
+font-family: ‘Space Mono’, monospace;
+font-size: 0.75rem;
+color: var(–neon-cyan);
+margin-bottom: 30px;
+letter-spacing: 3px;
+animation: fadeInDown 1s ease both;
+box-shadow: 0 0 20px rgba(0,245,255,0.2);
+}
+
+.hero-title {
+font-family: ‘Orbitron’, monospace;
+font-size: clamp(3rem, 8vw, 7rem);
+font-weight: 900;
+line-height: 1;
+margin-bottom: 20px;
+animation: fadeInUp 1s ease 0.2s both;
+}
+
+.title-line1 {
+display: block;
+background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.title-line2 {
+display: block;
+background: linear-gradient(135deg, var(–neon-cyan), var(–neon-purple));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+filter: drop-shadow(0 0 30px rgba(0,245,255,0.5));
+}
+
+.hero-subtitle {
+font-size: 1.2rem;
+color: rgba(255,255,255,0.6);
+margin-bottom: 20px;
+animation: fadeInUp 1s ease 0.4s both;
+letter-spacing: 2px;
+}
+
+.hero-instagram {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 12px 28px;
+border: 1px solid rgba(255,255,255,0.2);
+border-radius: 50px;
+color: rgba(255,255,255,0.8);
+text-decoration: none;
+font-size: 0.9rem;
+margin-bottom: 50px;
+transition: all 0.3s;
+animation: fadeInUp 1s ease 0.5s both;
+backdrop-filter: blur(10px);
+background: rgba(255,255,255,0.03);
+}
+
+.hero-instagram:hover {
+border-color: #e1306c;
+color: #e1306c;
+box-shadow: 0 0 30px rgba(225,48,108,0.3);
+transform: translateY(-3px);
+}
+
+/* 3D rotating cube */
+.hero-3d {
+margin: 40px auto;
+width: 120px; height: 120px;
+perspective: 600px;
+animation: fadeInUp 1s ease 0.6s both;
+}
+
+.cube {
+width: 120px; height: 120px;
+position: relative;
+transform-style: preserve-3d;
+animation: rotateCube 10s linear infinite;
+}
+
+.cube-face {
+position: absolute;
+width: 120px; height: 120px;
+border: 2px solid var(–neon-cyan);
+background: rgba(0,245,255,0.05);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Space Mono’, monospace;
+font-size: 0.7rem;
+color: var(–neon-cyan);
+backdrop-filter: blur(5px);
+box-shadow: inset 0 0 20px rgba(0,245,255,0.1), 0 0 20px rgba(0,245,255,0.1);
+}
+
+.cube-face.front  { transform: translateZ(60px); }
+.cube-face.back   { transform: rotateY(180deg) translateZ(60px); }
+.cube-face.left   { transform: rotateY(-90deg) translateZ(60px); }
+.cube-face.right  { transform: rotateY(90deg) translateZ(60px); }
+.cube-face.top    { transform: rotateX(90deg) translateZ(60px); }
+.cube-face.bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+@keyframes rotateCube {
+from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+.scroll-hint {
+position: absolute;
+bottom: 40px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+color: rgba(255,255,255,0.3);
+font-size: 0.75rem;
+letter-spacing: 3px;
+animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-arrow {
+width: 20px; height: 20px;
+border-right: 2px solid rgba(0,245,255,0.5);
+border-bottom: 2px solid rgba(0,245,255,0.5);
+transform: rotate(45deg);
+}
+
+@keyframes bounce {
+0%, 100% { transform: translateX(-50%) translateY(0); }
+50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Section titles */
+.section-header {
+text-align: center;
+margin-bottom: 60px;
+}
+
+.section-tag {
+font-family: ‘Space Mono’, monospace;
+font-size: 0.75rem;
+color: var(–neon-cyan);
+letter-spacing: 4px;
+margin-bottom: 15px;
+display: block;
+}
+
+.section-title {
+font-family: ‘Orbitron’, monospace;
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 700;
+background: linear-gradient(135deg, #fff, rgba(255,255,255,0.6));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.section-line {
+width: 80px; height: 2px;
+background: linear-gradient(90deg, var(–neon-cyan), var(–neon-purple));
+margin: 20px auto;
+box-shadow: 0 0 15px var(–neon-cyan);
+}
+
+/* Skills Section */
+#skills {
+flex-direction: column;
+background: linear-gradient(180deg, transparent, rgba(0,245,255,0.02), transparent);
+}
+
+.skills-container {
+width: 100%;
+max-width: 1000px;
+}
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 20px;
+}
+
+.skill-card {
+position: relative;
+padding: 30px 20px;
+border: 1px solid var(–glass-border);
+border-radius: 16px;
+background: var(–glass);
+backdrop-filter: blur(10px);
+text-align: center;
+transition: all 0.4s;
+overflow: hidden;
+cursor: pointer;
+}
+
+.skill-card::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(0,245,255,0.1), transparent);
+opacity: 0;
+transition: opacity 0.4s;
+}
+
+.skill-card:hover::before { opacity: 1; }
+.skill-card:hover {
+border-color: var(–neon-cyan);
+transform: translateY(-8px) scale(1.02);
+box-shadow: 0 20px 60px rgba(0,245,255,0.15), 0 0 30px rgba(0,245,255,0.1);
+}
+
+.skill-icon {
+width: 48px; height: 48px;
+margin: 0 auto 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(–neon-cyan);
+filter: drop-shadow(0 0 8px var(–neon-cyan));
+}
+
+.skill-icon svg {
+width: 40px; height: 40px;
+}
+
+.skill-name {
+font-family: ‘Space Mono’, monospace;
+font-size: 0.85rem;
+color: rgba(255,255,255,0.9);
+letter-spacing: 1px;
+}
+
+.skill-level {
+margin-top: 12px;
+height: 3px;
+background: rgba(255,255,255,0.1);
+border-radius: 2px;
+overflow: hidden;
+}
+
+.skill-level-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–neon-cyan), var(–neon-purple));
+border-radius: 2px;
+box-shadow: 0 0 10px var(–neon-cyan);
+animation: fillBar 2s ease 1s both;
+transform-origin: left;
+}
+
+@keyframes fillBar {
+from { transform: scaleX(0); }
+to { transform: scaleX(1); }
+}
+
+/* Experience */
+#experience {
+flex-direction: column;
+}
+
+.experience-container {
+max-width: 900px;
+width: 100%;
+position: relative;
+}
+
+.timeline {
+position: relative;
+padding-right: 40px;
+}
+
+.timeline::before {
+content: ‘’;
+position: absolute;
+right: 0; top: 0; bottom: 0;
+width: 2px;
+background: linear-gradient(180deg, var(–neon-cyan), var(–neon-purple), var(–neon-gold));
+box-shadow: 0 0 20px rgba(0,245,255,0.3);
+}
+
+.timeline-item {
+position: relative;
+margin-bottom: 50px;
+padding: 30px;
+border: 1px solid var(–glass-border);
+border-radius: 16px;
+background: var(–glass);
+backdrop-filter: blur(10px);
+transition: all 0.4s;
+margin-right: 30px;
+}
+
+.timeline-item::before {
+content: ‘’;
+position: absolute;
+right: -44px; top: 30px;
+width: 14px; height: 14px;
+background: var(–neon-cyan);
+border-radius: 50%;
+box-shadow: 0 0 20px var(–neon-cyan);
+}
+
+.timeline-item:hover {
+border-color: var(–neon-cyan);
+transform: translateX(-8px);
+box-shadow: 0 10px 40px rgba(0,245,255,0.1);
+}
+
+.exp-period {
+font-family: ‘Space Mono’, monospace;
+font-size: 0.75rem;
+color: var(–neon-cyan);
+letter-spacing: 2px;
+margin-bottom: 10px;
+}
+
+.exp-title {
+font-family: ‘Orbitron’, monospace;
+font-size: 1.2rem;
+font-weight: 700;
+color: #fff;
+margin-bottom: 5px;
+}
+
+.exp-company {
+font-size: 0.95rem;
+color: var(–neon-gold);
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.exp-desc {
+color: rgba(255,255,255,0.6);
+line-height: 1.8;
+font-size: 0.95rem;
+}
+
+.exp-tag {
+display: inline-block;
+padding: 4px 12px;
+background: rgba(0,245,255,0.1);
+border: 1px solid rgba(0,245,255,0.3);
+border-radius: 20px;
+font-size: 0.75rem;
+color: var(–neon-cyan);
+margin: 8px 5px 0 0;
+font-family: ‘Space Mono’, monospace;
+}
+
+/* Systems */
+#systems {
+flex-direction: column;
+background: linear-gradient(180deg, transparent, rgba(191,0,255,0.02), transparent);
+}
+
+.systems-container {
+max-width: 900px;
+width: 100%;
+}
+
+.systems-count {
+text-align: center;
+margin-bottom: 50px;
+}
+
+.big-number {
+font-family: ‘Orbitron’, monospace;
+font-size: 8rem;
+font-weight: 900;
+background: linear-gradient(135deg, var(–neon-cyan), var(–neon-purple));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+line-height: 1;
+filter: drop-shadow(0 0 50px rgba(0,245,255,0.3));
+animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+0%, 100% { filter: drop-shadow(0 0 30px rgba(0,245,255,0.3)); }
+50% { filter: drop-shadow(0 0 60px rgba(191,0,255,0.5)); }
+}
+
+.big-number-label {
+font-size: 1.2rem;
+color: rgba(255,255,255,0.6);
+letter-spacing: 3px;
+margin-top: -10px;
+}
+
+.systems-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 15px;
+}
+
+.system-item {
+padding: 20px;
+border: 1px solid var(–glass-border);
+border-radius: 12px;
+background: var(–glass);
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+
+.system-item::after {
+content: ‘’;
+position: absolute;
+top: 0; left: 0;
+width: 3px; height: 100%;
+background: linear-gradient(180deg, var(–neon-cyan), var(–neon-purple));
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.system-item:hover {
+border-color: rgba(0,245,255,0.3);
+transform: translateY(-5px);
+box-shadow: 0 10px 30px rgba(0,245,255,0.1);
+}
+
+.system-item:hover::after { opacity: 1; }
+
+.system-number {
+font-family: ‘Orbitron’, monospace;
+font-size: 2rem;
+font-weight: 900;
+color: var(–neon-cyan);
+opacity: 0.3;
+margin-bottom: 8px;
+}
+
+.system-name {
+font-size: 0.9rem;
+color: rgba(255,255,255,0.8);
+line-height: 1.4;
+}
+
+/* Contact */
+#contact {
+flex-direction: column;
+}
+
+.contact-container {
+max-width: 700px;
+width: 100%;
+text-align: center;
+}
+
+.contact-card {
+padding: 60px 40px;
+border: 1px solid var(–glass-border);
+border-radius: 24px;
+background: var(–glass);
+backdrop-filter: blur(20px);
+position: relative;
+overflow: hidden;
+}
+
+.contact-card::before {
+content: ‘’;
+position: absolute;
+top: -50%; left: -50%;
+width: 200%; height: 200%;
+background: conic-gradient(from 0deg, transparent 0deg, rgba(0,245,255,0.05) 90deg, transparent 180deg);
+animation: rotateBg 8s linear infinite;
+}
+
+@keyframes rotateBg {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+
+.contact-glow {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 300px; height: 300px;
+background: radial-gradient(circle, rgba(0,245,255,0.05) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.contact-title {
+font-family: ‘Orbitron’, monospace;
+font-size: 1.5rem;
+margin-bottom: 15px;
+position: relative;
+}
+
+.contact-desc {
+color: rgba(255,255,255,0.6);
+margin-bottom: 40px;
+line-height: 1.8;
+position: relative;
+}
+
+.social-links {
+display: flex;
+flex-direction: column;
+gap: 15px;
+position: relative;
+}
+
+.social-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+padding: 16px 30px;
+border-radius: 12px;
+text-decoration: none;
+font-family: ‘Space Mono’, monospace;
+font-size: 0.9rem;
+letter-spacing: 1px;
+transition: all 0.3s;
+}
+
+.social-btn.instagram {
+background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+color: #fff;
+}
+
+.social-btn.instagram:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 40px rgba(253,29,29,0.4);
+}
+
+/* Footer */
+footer {
+position: relative;
+z-index: 1;
+text-align: center;
+padding: 40px;
+border-top: 1px solid var(–glass-border);
+color: rgba(255,255,255,0.3);
+font-family: ‘Space Mono’, monospace;
+font-size: 0.75rem;
+letter-spacing: 2px;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reveal on scroll */
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.8s ease;
+}
+
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Neon text effect */
+.neon-text {
+color: var(–neon-cyan);
+text-shadow: 0 0 10px var(–neon-cyan), 0 0 30px var(–neon-cyan);
+}
+
+/* Glitch effect on hover for logo */
+.nav-logo:hover {
+animation: glitch 0.3s linear;
+}
+
+@keyframes glitch {
+0% { text-shadow: none; }
+20% { transform: translateX(-3px); }
+40% { transform: translateX(3px); }
+60% { transform: translateX(-2px); }
+80% { transform: translateX(2px); }
+100% { transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+nav { padding: 15px 20px; }
+.nav-links { gap: 15px; }
+.nav-links a { font-size: 0.8rem; }
+section { padding: 80px 20px; }
+.timeline { padding-right: 20px; }
+.timeline-item { padding: 20px; margin-right: 20px; }
+.big-number { font-size: 5rem; }
+.contact-card { padding: 40px 20px; }
+}
+
+/* Typing cursor */
+.typing-cursor {
+display: inline-block;
+width: 3px;
+height: 1em;
+background: var(–neon-cyan);
+margin-right: 5px;
+animation: blink 1s step-end infinite;
+vertical-align: text-bottom;
+box-shadow: 0 0 10px var(–neon-cyan);
+}
+
+@keyframes blink {
+0%, 100% { opacity: 1; }
+50% { opacity: 0; }
+}
+
+.hero-role {
+font-family: ‘Space Mono’, monospace;
+font-size: 1rem;
+color: var(–neon-gold);
+margin-bottom: 30px;
+min-height: 1.5em;
+animation: fadeInUp 1s ease 0.45s both;
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<canvas id="stars-canvas"></canvas>
+
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Navbar -->
+
+<nav>
+  <div class="nav-logo">DEV_6F50</div>
+  <ul class="nav-links">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#experience">الخبرة</a></li>
+    <li><a href="#systems">الأنظمة</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+
+<section id="hero">
+  <div class="hero-badge">⟨ FULL STACK DEVELOPER ⟩</div>
+  <h1 class="hero-title">
+    <span class="title-line1">مطور محترف</span>
+    <span class="title-line2">DEVELOPER</span>
+  </h1>
+  <p class="hero-subtitle">Web • Mobile • Desktop • Systems</p>
+  <div class="hero-role"><span class="typing-cursor"></span><span id="typed-role"></span></div>
+  <a href="https://www.instagram.com/6f50?igsh=Y3dhYW16Z2k2NDR5" target="_blank" class="hero-instagram">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    @6f50
+  </a>
+
+  <div class="hero-3d">
+    <div class="cube">
+      <div class="cube-face front">HTML</div>
+      <div class="cube-face back">CSS</div>
+      <div class="cube-face left">JS</div>
+      <div class="cube-face right">PY</div>
+      <div class="cube-face top">RN</div>
+      <div class="cube-face bottom">DEV</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- Skills -->
+
+<section id="skills">
+  <div class="skills-container">
+    <div class="section-header reveal">
+      <span class="section-tag">// TECH STACK</span>
+      <h2 class="section-title">المهارات التقنية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l2 16 6 2 6-2 2-16H4z"/><path d="M8 8h8M8.5 12h7l-.5 4-4 1-4-1-.3-2"/></svg></span>
+        <div class="skill-name">HTML</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l2 16 6 2 6-2 2-16H4z"/><path d="M8 12h8M9 16l3 1 3-1M16 8H8"/></svg></span>
+        <div class="skill-name">CSS</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 17V13l3 3 3-3v4M16 11c0-1 .5-2 1.5-2"/></svg></span>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12l2.5 2.5L16 9"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="skill-name">React Native</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+        <div class="skill-name">Python</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h4M6 11h6"/></svg></span>
+        <div class="skill-name">Web Apps</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1" fill="currentColor"/><path d="M9 6h6M9 10h4"/></svg></span>
+        <div class="skill-name">Mobile Dev</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>
+        <div class="skill-name">Systems</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:90%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+
+<section id="experience">
+  <div class="experience-container">
+    <div class="section-header reveal">
+      <span class="section-tag">// WORK HISTORY</span>
+      <h2 class="section-title">الخبرة المهنية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+
+```
+  <div class="timeline-item reveal">
+    <div class="exp-period">■ حالياً</div>
+    <div class="exp-title">مدير عام</div>
+    <div class="exp-company"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:inline-block;vertical-align:middle;margin-left:6px;filter:drop-shadow(0 0 6px #ffd700)"><path d="M22 16.5H2l2-9 5 3 3-7 3 7 5-3 2 9z"/><path d="M2 20h20"/></svg> شركة السياحة والسفر</div>
+    <div class="exp-desc">
+      إدارة شركة سياحة وسفر متكاملة، مع تطوير الأنظمة البرمجية الداخلية
+      لإدارة الحجوزات والعمليات بكفاءة عالية.
+    </div>
+    <span class="exp-tag">Management</span>
+    <span class="exp-tag">Systems Dev</span>
+    <span class="exp-tag">Tourism Tech</span>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="exp-period">■ سابقاً</div>
+    <div class="exp-title">مطور أنظمة</div>
+    <div class="exp-company"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:inline-block;vertical-align:middle;margin-left:6px;filter:drop-shadow(0 0 6px #ffd700)"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M6 13h4M8 11v4M14 13h.01M16 11h.01"/></svg> ULTRA — صالة الألعاب المتطورة</div>
+    <div class="exp-desc">
+      تطوير وإدارة الأنظمة التقنية في إحدى أكثر صالات الألعاب تطوراً.
+      بناء بنية تحتية رقمية متكاملة لإدارة العملاء والتجربة التفاعلية.
+    </div>
+    <span class="exp-tag">Gaming Tech</span>
+    <span class="exp-tag">IT Systems</span>
+    <span class="exp-tag">Ultra</span>
+  </div>
+
+  <div class="timeline-item reveal">
+    <div class="exp-period">■ سابقاً</div>
+    <div class="exp-title">مطور ومحلل أنظمة</div>
+    <div class="exp-company"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:inline-block;vertical-align:middle;margin-left:6px;filter:drop-shadow(0 0 6px #ffd700)"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a2 2 0 004 0 2 2 0 004 0 2 2 0 004 0 2 2 0 004 0"/><path d="M5 9v11h14V9"/><path d="M9 21v-6h6v6"/></svg> شركة تجارة الإلكترونيات</div>
+    <div class="exp-desc">
+      تطوير أنظمة المبيعات والمخزون وإدارة قواعد البيانات.
+      بناء تطبيقات داخلية لتحسين كفاءة العمليات التجارية.
+    </div>
+    <span class="exp-tag">E-commerce</span>
+    <span class="exp-tag">Databases</span>
+    <span class="exp-tag">Automation</span>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- Systems -->
+
+<section id="systems">
+  <div class="systems-container">
+    <div class="section-header reveal">
+      <span class="section-tag">// PERSONAL PROJECTS</span>
+      <h2 class="section-title">الأنظمة الشخصية</h2>
+      <div class="section-line"></div>
+    </div>
+
+```
+<div class="systems-count reveal">
+  <div class="big-number" id="counter">0</div>
+  <div class="big-number-label">نظام مطوّر شخصياً</div>
+</div>
+
+<div class="systems-grid reveal">
+  <div class="system-item"><div class="system-number">01</div><div class="system-name">نظام إدارة الحجوزات السياحية</div></div>
+  <div class="system-item"><div class="system-number">02</div><div class="system-name">نظام إدارة المخزون والمبيعات</div></div>
+  <div class="system-item"><div class="system-number">03</div><div class="system-name">منصة إدارة العملاء CRM</div></div>
+  <div class="system-item"><div class="system-number">04</div><div class="system-name">نظام الحضور والانصراف</div></div>
+  <div class="system-item"><div class="system-number">05</div><div class="system-name">تطبيق إدارة المهام والمشاريع</div></div>
+  <div class="system-item"><div class="system-number">06</div><div class="system-name">نظام الفواتير الإلكترونية</div></div>
+  <div class="system-item"><div class="system-number">07</div><div class="system-name">منصة التجارة الإلكترونية</div></div>
+  <div class="system-item"><div class="system-number">08</div><div class="system-name">نظام إدارة صالة الألعاب</div></div>
+  <div class="system-item"><div class="system-number">09</div><div class="system-name">تطبيق الإشعارات والتنبيهات</div></div>
+  <div class="system-item"><div class="system-number">10</div><div class="system-name">نظام التقارير والإحصائيات</div></div>
+  <div class="system-item"><div class="system-number">11</div><div class="system-name">منصة الدفع الإلكتروني</div></div>
+  <div class="system-item"><div class="system-number">12</div><div class="system-name">نظام إدارة الموارد البشرية</div></div>
+  <div class="system-item"><div class="system-number">13</div><div class="system-name">تطبيق الجدولة والمواعيد</div></div>
+  <div class="system-item"><div class="system-number">14</div><div class="system-name">نظام الأمن والصلاحيات</div></div>
+  <div class="system-item"><div class="system-number">15+</div><div class="system-name">أنظمة متخصصة أخرى</div></div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+  <div class="contact-container reveal">
+    <div class="section-header">
+      <span class="section-tag">// GET IN TOUCH</span>
+      <h2 class="section-title">تواصل معي</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-glow"></div>
+      <h3 class="contact-title"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:inline-block;vertical-align:middle;margin-left:10px;color:var(--neon-cyan);filter:drop-shadow(0 0 8px var(--neon-cyan))"><path d="M20 12V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h7"/><path d="M16 18l2 2 4-4"/></svg>مرحباً بك</h3>
+      <p class="contact-desc">
+        هل لديك مشروع تريد تطويره؟ أو تريد الاستفسار عن خدماتي؟
+        تواصل معي عبر إنستغرام وسأكون سعيداً بمساعدتك.
+      </p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/6f50?igsh=Y3dhYW16Z2k2NDR5" target="_blank" class="social-btn instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          @6f50 على إنستغرام
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>⟨ BUILT WITH PASSION • 2024 • DEV_6F50 ⟩</p>
+</footer>
+
+<script>
+// Custom Cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 6 + 'px';
+  cursor.style.top = mouseY - 6 + 'px';
+});
+
+function animateCursor() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX - 20 + 'px';
+  cursorRing.style.top = ringY - 20 + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button, .skill-card, .timeline-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    cursorRing.style.transform = 'scale(1.5)';
+    cursorRing.style.borderColor = 'rgba(191,0,255,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    cursorRing.style.transform = 'scale(1)';
+    cursorRing.style.borderColor = 'rgba(0,245,255,0.5)';
+  });
+});
+
+// Stars Canvas
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const stars = Array.from({length: 200}, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.5,
+  speed: Math.random() * 0.3 + 0.05,
+  opacity: Math.random()
+}));
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.opacity})`;
+    ctx.fill();
+    s.opacity += (Math.random() - 0.5) * 0.02;
+    s.opacity = Math.max(0.1, Math.min(1, s.opacity));
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Counter animation
+const counter = document.getElementById('counter');
+let counted = false;
+const counterObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !counted) {
+    counted = true;
+    let count = 0;
+    const interval = setInterval(() => {
+      count++;
+      counter.textContent = count;
+      if (count >= 15) { counter.textContent = '15+'; clearInterval(interval); }
+    }, 80);
+  }
+}, { threshold: 0.5 });
+counterObserver.observe(counter);
+
+// Typing effect
+const roles = ['Full Stack Developer', 'Mobile App Builder', 'System Architect', 'مطور تطبيقات', 'مدير تقني'];
+let roleIndex = 0, charIndex = 0, deleting = false;
+const typedEl = document.getElementById('typed-role');
+
+function type() {
+  const current = roles[roleIndex];
+  if (!deleting) {
+    typedEl.textContent = current.substring(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === current.length) {
+      deleting = true;
+      setTimeout(type, 1800);
+      return;
+    }
+  } else {
+    typedEl.textContent = current.substring(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+    }
+  }
+  setTimeout(type, deleting ? 50 : 100);
+}
+setTimeout(type, 1000);
+</script>
+
+</body>
+</html>
